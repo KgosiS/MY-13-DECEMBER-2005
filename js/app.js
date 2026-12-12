@@ -14,12 +14,13 @@ let letterTimer = null;
 let letterIndex = 0;
 let letterPaused = false;
 let audioContext = null;
-let soundEnabled = false;
+let soundEnabled = true;
 
-const letterText = "Today is a beautiful reminder of the grace, warmth, and light you bring wherever you go. Tlotlang, may you always know how deeply you are valued and how much joy you deserve. Here is to a year filled with peace, meaningful moments, laughter that comes easily, and dreams that find their way to you.";
+const letterText = "Today is a beautiful reminder of the grace, warmth and light you bring wherever you go. Tlotlang, may you always know how deeply you are valued and how much joy you deserve. Here is to a year filled with peace, meaningful moments, laughter that comes easily and dreams that find their way to you.";
 
 function showScene(index) {
   index = Math.max(0, Math.min(scenes.length - 1, index));
+  const changedScene = index !== currentScene;
   scenes.forEach((scene, i) => scene.classList.toggle("active", i === index));
   dots.forEach((dot, i) => {
     dot.classList.toggle("active", i === index);
@@ -29,6 +30,7 @@ function showScene(index) {
   backButton.hidden = index === 0;
   progressNav.classList.toggle("visible", index > 0);
   skipButton.hidden = index !== 0 || openingComplete;
+  if (changedScene) playSceneSound(index);
   if (index === 2) startLetter();
   if (index === 5) burstConfetti();
 }
@@ -47,6 +49,8 @@ function startLetter() {
     if (letterPaused) return;
     letterIndex++;
     $("#typewriter-message").textContent = letterText.slice(0, letterIndex);
+    const character = letterText[letterIndex - 1];
+    if (character && !/\s/.test(character)) playTypingTick(letterIndex);
     if (letterIndex >= letterText.length) clearInterval(letterTimer);
   }, 28);
 }
@@ -102,6 +106,48 @@ function playChime() {
   playTone(659.25, .5, .03);
   setTimeout(() => playTone(830.61, .6, .025), 120);
   setTimeout(() => playTone(987.77, .8, .02), 240);
+}
+
+function playTypingTick(index) {
+  if (!soundEnabled) return;
+  ensureAudio();
+  const frequency = 980 + (index % 3) * 55;
+  playTone(frequency, .025, .006);
+}
+
+function playSceneSound(index) {
+  if (!soundEnabled) return;
+  const sceneNotes = [
+    [261.63, 329.63],
+    [392, 493.88],
+    [329.63, 392],
+    [440, 523.25],
+    [349.23, 440],
+    [523.25, 659.25, 783.99]
+  ];
+  (sceneNotes[index] || [392]).forEach((frequency, noteIndex) => {
+    setTimeout(() => playTone(frequency, .55, .018), noteIndex * 150);
+  });
+}
+
+function playGiftOpening() {
+  if (!soundEnabled) return;
+  ensureAudio();
+  const now = audioContext.currentTime;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = "triangle";
+  oscillator.frequency.setValueAtTime(150, now);
+  oscillator.frequency.exponentialRampToValueAtTime(480, now + 1.8);
+  gain.gain.setValueAtTime(.0001, now);
+  gain.gain.exponentialRampToValueAtTime(.028, now + .12);
+  gain.gain.exponentialRampToValueAtTime(.0001, now + 2.1);
+  oscillator.connect(gain).connect(audioContext.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 2.1);
+  [180, 520, 980].forEach((delay, index) => {
+    setTimeout(() => playTone(720 + index * 180, .09, .012), delay);
+  });
 }
 
 $(".sound-toggle").addEventListener("click", event => {
@@ -294,7 +340,7 @@ function openGift() {
   } else {
     setTimeout(finishOpening, 900);
   }
-  playChime();
+  playGiftOpening();
 }
 
 function finishOpening() {
@@ -352,7 +398,7 @@ function drawCardCanvas(format = "png") {
   ctx.fillText("Tlotlang Galaletsang Ramatlotlo", 800, 900);
 
   ctx.font = "42px Cormorant Garamond, Georgia, serif";
-  const message = "On your birthday, I hope you feel the warmth of every life you brighten and the joy of knowing how cherished you are. May the year ahead hold peace, purpose, laughter, and dreams that unfold beautifully.";
+  const message = "On your birthday I hope you feel the warmth of every life you brighten and the joy of knowing how cherished you are. May the year ahead hold peace, purpose, laughter and dreams that unfold beautifully.";
   wrapText(ctx, message, 800, 1080, 1180, 68, 2);
 
   ctx.textAlign = "right";
