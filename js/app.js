@@ -406,17 +406,13 @@ function downloadPNG() {
 }
 
 function downloadPDF() {
-  if (!window.jspdf) {
-    showToast("PDF library could not load. Please check your connection.");
-    return;
-  }
-  const canvas = drawCardCanvas("pdf");
-  const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
-  const image = canvas.toDataURL("image/jpeg", .94);
-  pdf.addImage(image, "JPEG", 15, 15, 180, 270);
-  pdf.save("A-Special-Birthday-Card.pdf");
-  showToast("Your PDF card is ready.");
+  const link = document.createElement("a");
+  link.href = "./Happy_Birthday_LOVE.pdf";
+  link.download = "Happy_Birthday_LOVE.pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  showToast("Your PDF is ready.");
 }
 
 $$(".download-png").forEach(button => button.addEventListener("click", downloadPNG));
