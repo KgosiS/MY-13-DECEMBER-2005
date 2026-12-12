@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a090d" />
+    <title>A Special Experience</title>
+    <meta name="description" content="An experience made with care. Open to discover something special." />
+    <meta property="og:title" content="A Special Experience" />
+    <meta property="og:description" content="An experience made with care. Open to discover something special." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A Special Experience" />
+    <meta name="twitter:description" content="An experience made with care. Open to discover something special." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <header class="chrome" aria-label="Experience controls">
+      <button class="icon-button sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Zm5.5 1.5a8 8 0 0 1 0 11M14 9a4.5 4.5 0 0 1 0 6" /></svg>
+        <span class="sound-label">Sound on</span>
+      </button>
+      <button class="icon-button skip-button" type="button" hidden>Skip animation</button>
+    </header>
+
+    <main id="experience">
+      <section class="scene opening active" data-chapter="0" aria-label="Opening gift">
+        <div id="gift-fallback" hidden>
+          <div class="fallback-box"><span></span></div>
+        </div>
+        <div id="gift-stage" aria-hidden="true"></div>
+        <div class="opening-copy">
+          <p class="eyebrow">A little something, made especially for you.</p>
+          <p class="awaiting">Your birthday surprise awaits.</p>
+          <button class="primary-button open-gift" type="button">
+            <span>Open your gift</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene celebration" data-chapter="1" aria-label="Birthday celebration">
+        <div class="light-orb" aria-hidden="true"></div>
+        <div class="petals" aria-hidden="true"></div>
+        <div class="chapter-content">
+          <p class="chapter-label">Chapter 01 · The celebration</p>
+          <p class="happy">Happy Birthday</p>
+          <h1>Tlotlang<br />Galaletsang Ramatlotlo</h1>
+          <button class="text-button next-scene" type="button">Continue <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="scene letter" data-chapter="2" aria-label="A message from the heart">
+        <div class="chapter-content letter-layout">
+          <p class="chapter-label">Chapter 02 · A message from the heart</p>
+          <article class="letter-card">
+            <p class="letter-kicker">To Tlotlang,</p>
+            <p id="typewriter-message" aria-live="polite"></p>
+            <p class="letter-signature">With love, always.</p>
+          </article>
+          <div class="letter-actions">
+            <button class="icon-button pause-letter" type="button" aria-pressed="false">Pause</button>
+            <button class="text-button next-scene" type="button">Continue <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene wish" data-chapter="3" aria-label="A little wish for you">
+        <div class="chapter-content wish-layout">
+          <p class="chapter-label">Chapter 03 · A little wish for you</p>
+          <h2>Make a wish</h2>
+          <button class="wish-star" type="button" aria-label="Touch the golden star to reveal a wish">
+            <span class="star-core" aria-hidden="true">✦</span>
+          </button>
+          <p class="wish-reveal" role="status">May this next chapter bring you gentle joys, beautiful surprises, and moments that remind you how deeply you are loved.</p>
+        </div>
+      </section>
+
+      <section class="scene keepsake" data-chapter="4" aria-label="Your special moment">
+        <div class="chapter-content keepsake-layout">
+          <p class="chapter-label">Chapter 04 · Your special moment</p>
+          <div class="card-wrap">
+            <button class="birthday-card" type="button" aria-label="Open birthday card" aria-expanded="false">
+              <span class="card-front">
+                <span class="card-monogram">T</span>
+                <span class="card-front-title">A birthday note</span>
+              </span>
+              <span class="card-inside">
+                <span class="inside-name">Tlotlang Galaletsang Ramatlotlo</span>
+                <span class="inside-message">On your birthday, I hope you feel the warmth of every life you brighten and the joy of knowing how cherished you are. May the year ahead hold peace, purpose, laughter, and dreams that unfold beautifully.</span>
+                <span class="inside-sign">With love,<br /><strong>Kgosi Sebako</strong><br /><strong>Khumo Leago Atang Oreabetse Ramatlotlo</strong></span>
+              </span>
+            </button>
+          </div>
+          <div class="download-actions">
+            <button class="secondary-button download-png" type="button">Download PNG</button>
+            <button class="primary-button download-pdf" type="button">Download PDF</button>
+            <button class="text-button next-scene" type="button">Continue <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene finale" data-chapter="5" aria-label="Grand finale">
+        <div class="finale-burst" aria-hidden="true"></div>
+        <div class="chapter-content finale-layout">
+          <p class="chapter-label">The grand finale</p>
+          <h2>May your whole year<br />shine as beautifully as today.</h2>
+          <p class="final-note">Created with love for Tlotlang</p>
+          <div class="final-actions">
+            <button class="secondary-button replay" type="button">Replay experience</button>
+            <button class="primary-button download-pdf" type="button">Download card</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="progress-nav" aria-label="Experience chapters">
+      <button class="progress-dot active" data-go="0" aria-label="Opening" aria-current="step"></button>
+      <button class="progress-dot" data-go="1" aria-label="Celebration"></button>
+      <button class="progress-dot" data-go="2" aria-label="Message"></button>
+      <button class="progress-dot" data-go="3" aria-label="Wish"></button>
+      <button class="progress-dot" data-go="4" aria-label="Card"></button>
+      <button class="progress-dot" data-go="5" aria-label="Finale"></button>
+    </nav>
+
+    <button class="back-button" type="button" aria-label="Return to previous chapter" hidden>←</button>
+    <div class="download-toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
